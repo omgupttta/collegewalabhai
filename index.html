@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="College Wala Bhai helps students explore colleges, compare courses and get admission guidance." />
+  <meta name="theme-color" content="#0b1f3a" />
+  <title>College Wala Bhai | Your College Journey Starts Here</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-2: #102b4c;
+      --gold: #d6ad55;
+      --gold-light: #f4e5bd;
+      --ink: #172338;
+      --muted: #66748a;
+      --paper: #f7f8fb;
+      --white: #fff;
+      --line: #e6eaf0;
+      --shadow: 0 18px 50px rgba(11,31,58,.10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { background: var(--navy); color: #dce5f1; font-size: 12px; padding: 8px 0; letter-spacing: .2px; }
+    .topbar .container { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(230,234,240,.85); }
+    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:11px; min-width: 230px; }
+    .brand-mark { width:43px; height:43px; border-radius:14px; display:grid; place-items:center; background:linear-gradient(145deg,var(--gold),#f2d993); color:var(--navy); font-weight:900; font-size:19px; box-shadow:0 7px 18px rgba(214,173,85,.25); }
+    .brand-name { font-weight:850; color:var(--navy); letter-spacing:-.5px; line-height:1.1; }
+    .brand-name small { display:block; color:#7c8798; font-size:10px; letter-spacing:1.6px; text-transform:uppercase; margin-top:4px; font-weight:700; }
+    .links { display:flex; align-items:center; gap:25px; color:#46546a; font-size:13px; font-weight:650; }
+    .links a:hover { color:#a77b25; }
+    .btn { border:0; border-radius:999px; padding:13px 21px; display:inline-flex; align-items:center; justify-content:center; gap:9px; font-weight:750; font-size:13px; cursor:pointer; transition:.2s ease; }
+    .btn-gold { background:var(--gold); color:var(--navy); box-shadow:0 9px 22px rgba(214,173,85,.22); }
+    .btn-gold:hover { transform:translateY(-2px); background:#e4bf6b; }
+    .btn-outline { border:1px solid rgba(255,255,255,.35); color:#fff; background:transparent; }
+    .btn-outline:hover { background:rgba(255,255,255,.1); }
+    .menu-btn { display:none; background:none; border:1px solid var(--line); border-radius:10px; padding:8px 11px; color:var(--navy); font-size:20px; }
+    .hero { background: radial-gradient(circle at 83% 20%, rgba(214,173,85,.19), transparent 27%), linear-gradient(120deg,#081a32 0%,#102d50 65%,#17395e 100%); color:#fff; overflow:hidden; position:relative; }
+    .hero:after { content:""; position:absolute; width:440px; height:440px; border:1px solid rgba(255,255,255,.10); border-radius:50%; right:-120px; bottom:-290px; box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.02); }
+    .hero-grid { min-height:560px; display:grid; grid-template-columns:1.12fr .88fr; align-items:center; gap:45px; padding:75px 0 82px; position:relative; z-index:1; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:var(--gold-light); font-size:11px; letter-spacing:1.8px; text-transform:uppercase; font-weight:800; }
+    .eyebrow:before { content:""; width:26px; height:1px; background:var(--gold); }
+    h1 { font-size:clamp(42px,5.2vw,66px); line-height:1.05; letter-spacing:-2.5px; margin:20px 0 20px; max-width:680px; }
+    h1 span { color:var(--gold); }
+    .hero-copy { color:#c6d2e1; font-size:16px; max-width:560px; margin:0 0 30px; }
+    .hero-actions { display:flex; gap:13px; flex-wrap:wrap; }
+    .hero-note { margin-top:32px; color:#aebdd0; font-size:12px; display:flex; align-items:center; gap:10px; }
+    .hero-note strong { color:#fff; }
+    .hero-card { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:28px; padding:24px; backdrop-filter:blur(12px); box-shadow:0 28px 80px rgba(0,0,0,.18); transform:rotate(1deg); }
+    .hero-card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; color:#d7e1ed; font-size:12px; }
+    .live-dot { width:8px; height:8px; background:#8fd6ae; border-radius:50%; display:inline-block; margin-right:7px; box-shadow:0 0 0 5px rgba(143,214,174,.12); }
+    .mock-search { background:#fff; color:#7b8798; border-radius:13px; padding:14px 16px; font-size:13px; display:flex; justify-content:space-between; align-items:center; }
+    .mock-search b { color:var(--navy); }
+    .mock-courses { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+    .course-tile { background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.12); padding:17px; border-radius:16px; min-height:112px; }
+    .course-icon { width:34px; height:34px; display:grid; place-items:center; background:rgba(214,173,85,.18); color:var(--gold-light); border-radius:10px; font-size:17px; margin-bottom:12px; }
+    .course-tile b { display:block; font-size:14px; }
+    .course-tile small { color:#b8c7d8; font-size:11px; }
+    .stats { background:#fff; border-bottom:1px solid var(--line); }
+    .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); padding:24px 0; }
+    .stat { text-align:center; border-right:1px solid var(--line); }
+    .stat:last-child { border:0; }
+    .stat b { color:var(--navy); font-size:16px; display:block; }
+    .stat span { color:var(--muted); font-size:11px; }
+    section { padding:82px 0; }
+    .section-head { max-width:650px; margin:0 auto 42px; text-align:center; }
+    .kicker { color:#a77b25; font-size:11px; letter-spacing:1.8px; text-transform:uppercase; font-weight:850; }
+    h2 { color:var(--navy); font-size:clamp(30px,3.4vw,42px); line-height:1.14; letter-spacing:-1.3px; margin:12px 0 13px; }
+    .section-head p { color:var(--muted); font-size:14px; margin:0; }
+    .service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .service { padding:27px; border:1px solid var(--line); border-radius:var(--radius); background:#fff; transition:.2s; }
+    .service:hover { transform:translateY(-5px); box-shadow:var(--shadow); border-color:#e8d5a8; }
+    .service-icon { width:48px; height:48px; display:grid; place-items:center; background:#fbf5e8; border-radius:15px; color:#a77b25; font-size:22px; margin-bottom:20px; }
+    .service h3 { color:var(--navy); margin:0 0 8px; font-size:17px; }
+    .service p { color:var(--muted); font-size:13px; margin:0; }
+    .courses { background:var(--paper); }
+    .course-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .course-card { background:#fff; border:1px solid var(--line); padding:23px 19px; border-radius:18px; }
+    .course-card .number { color:var(--gold); font-size:11px; font-weight:900; letter-spacing:1px; }
+    .course-card h3 { color:var(--navy); font-size:17px; margin:11px 0 5px; }
+    .course-card p { color:var(--muted); font-size:12px; margin:0; }
+    .process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; counter-reset:steps; }
+    .step { position:relative; padding:0 5px; }
+    .step:before { counter-increment:steps; content:"0" counter(steps); display:grid; place-items:center; width:43px; height:43px; border-radius:14px; background:var(--navy); color:var(--gold); font-weight:850; margin-bottom:18px; }
+    .step h3 { color:var(--navy); font-size:16px; margin:0 0 7px; }
+    .step p { color:var(--muted); font-size:12px; margin:0; }
+    .cta-band { background:linear-gradient(110deg,#0b1f3a,#17395e); color:#fff; border-radius:28px; padding:44px; display:flex; align-items:center; justify-content:space-between; gap:25px; }
+    .cta-band h2 { color:#fff; margin:0 0 8px; font-size:32px; }
+    .cta-band p { color:#c5d1df; margin:0; font-size:13px; }
+    .about-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:60px; align-items:center; }
+    .about-visual { min-height:330px; background:linear-gradient(145deg,#0b1f3a,#1c426b); border-radius:28px; padding:28px; display:flex; flex-direction:column; justify-content:space-between; color:#fff; position:relative; overflow:hidden; }
+    .about-visual:after { content:"CW"; position:absolute; right:-18px; bottom:-75px; font-size:190px; font-weight:950; color:rgba(255,255,255,.055); letter-spacing:-18px; }
+    .about-visual .big-quote { font-size:29px; line-height:1.15; font-weight:800; max-width:280px; letter-spacing:-1px; position:relative; z-index:1; }
+    .about-visual .mini { color:#d8c18c; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; position:relative; z-index:1; }
+    .about-copy p { color:var(--muted); font-size:14px; }
+    .about-points { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px; }
+    .about-points div { font-size:12px; color:var(--navy); font-weight:700; }
+    .about-points span { color:#b28b3c; margin-right:7px; }
+    .contact { background:var(--paper); }
+    .contact-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:35px; align-items:start; }
+    .contact-info { background:var(--navy); color:#fff; border-radius:24px; padding:30px; }
+    .contact-info h3 { font-size:22px; margin:0 0 10px; }
+    .contact-info p { color:#c0cede; font-size:13px; }
+    .contact-item { border-top:1px solid rgba(255,255,255,.15); padding:15px 0 0; margin-top:18px; font-size:12px; color:#dce5ef; }
+    .contact-item b { display:block; color:var(--gold-light); margin-bottom:4px; }
+    form { background:#fff; padding:30px; border:1px solid var(--line); border-radius:24px; box-shadow:0 12px 35px rgba(11,31,58,.04); }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    label { display:block; color:var(--navy); font-size:11px; font-weight:800; margin:0 0 7px; }
+    input, select, textarea { width:100%; border:1px solid #dfe5ed; border-radius:11px; padding:12px 13px; outline:none; color:var(--ink); background:#fff; font-size:13px; margin-bottom:15px; }
+    input:focus, select:focus, textarea:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(214,173,85,.14); }
+    textarea { min-height:95px; resize:vertical; }
+    .form-note { color:#8994a3; font-size:10px; margin:10px 0 0; }
+    .form-status { display:none; margin-top:13px; padding:12px; border-radius:10px; background:#fff7e6; color:#6e5117; font-size:12px; }
+    footer { background:#07172b; color:#d4deea; padding:35px 0; }
+    .footer-row { display:flex; justify-content:space-between; gap:20px; align-items:center; flex-wrap:wrap; }
+    footer .brand-name { color:#fff; }
+    footer .brand-name small { color:#aab7c7; }
+    footer p { color:#9eacbd; font-size:11px; margin:10px 0 0; }
+    .footer-links { display:flex; gap:20px; flex-wrap:wrap; font-size:11px; color:#c2cedb; }
+    .copyright { border-top:1px solid rgba(255,255,255,.12); margin-top:25px; padding-top:18px; color:#8191a5; font-size:10px; }
+    @media (max-width: 900px) {
+      .links { gap:14px; font-size:12px; }
+      .nav-cta { display:none; }
+      .hero-grid { grid-template-columns:1fr  .8fr; gap:25px; }
+      .course-grid { grid-template-columns:repeat(2,1fr); }
+      .process-grid { grid-template-columns:repeat(2,1fr); row-gap:28px; }
+    }
+    @media (max-width: 700px) {
+      .container { width:min(100% - 30px, 560px); }
+      .topbar .container { justify-content:center; text-align:center; }
+      .nav { min-height:66px; }
+      .menu-btn { display:block; }
+      .links { display:none; position:absolute; top:66px; left:0; right:0; background:#fff; padding:18px 22px 22px; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:17px; box-shadow:0 18px 24px rgba(11,31,58,.08); }
+      .links.open { display:flex; }
+      .hero-grid { grid-template-columns:1fr; padding:60px 0; }
+      .hero-card { max-width:480px; transform:none; }
+      h1 { letter-spacing:-1.8px; }
+      .stats-grid { padding:18px 0; }
+      .stat b { font-size:13px; }
+      .stat span { font-size:10px; }
+      section { padding:64px 0; }
+      .service-grid { grid-template-columns:1fr; }
+      .course-grid { grid-template-columns:1fr 1fr; }
+      .about-grid, .contact-grid { grid-template-columns:1fr; gap:25px; }
+      .about-visual { min-height:260px; }
+      .cta-band { padding:30px 24px; flex-direction:column; align-items:flex-start; }
+      .form-row { grid-template-columns:1fr; gap:0; }
+      form { padding:22px; }
+    }
+    @media (max-width: 390px) { .course-grid { grid-template-columns:1fr; } .hero-actions .btn { width:100%; } }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>Student-first admission guidance</span><span>Explore. Compare. Choose with confidence.</span></div></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="College Wala Bhai home">
+        <span class="brand-mark">CW</span><span class="brand-name">COLLEGE WALA BHAI<small>Your admission guidance partner</small></span>
+      </a>
+      <nav class="links" id="navLinks">
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#courses">Courses</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-gold nav-cta" href="#contact">Free Enquiry <span>↗</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Your future, your choice</div>
+          <h1>Your College Journey <span>Starts Here.</span></h1>
+          <p class="hero-copy">Confused about which college or course to choose? Get student-friendly guidance to explore options, compare colleges and take your next step with clarity.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#contact">Get Free Guidance <span>↗</span></a>
+            <a class="btn btn-outline" href="#courses">Explore Courses</a>
+          </div>
+          <div class="hero-note"><span>✦</span><span><strong>Guidance made simple</strong> — from college search to admission queries.</span></div>
+        </div>
+        <div class="hero-card" aria-label="Course discovery preview">
+          <div class="hero-card-top"><span><i class="live-dot"></i>YOUR NEXT STEP</span><span>01 / EXPLORE</span></div>
+          <div class="mock-search"><span>What do you want to study?</span><b>⌕</b></div>
+          <div class="mock-courses">
+            <div class="course-tile"><div class="course-icon">⌘</div><b>Engineering</b><small>B.Tech & more</small></div>
+            <div class="course-tile"><div class="course-icon">▤</div><b>Management</b><small>MBA, BBA & more</small></div>
+            <div class="course-tile"><div class="course-icon">✧</div><b>Computer & IT</b><small>Technology pathways</small></div>
+            <div class="course-tile"><div class="course-icon">◎</div><b>Other Courses</b><small>Find your fit</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats"><div class="container stats-grid">
+      <div class="stat"><b>Student-focused</b><span>Guidance that starts with you</span></div>
+      <div class="stat"><b>Explore options</b><span>Compare courses and colleges</span></div>
+      <div class="stat"><b>Clear next steps</b><span>Make informed decisions</span></div>
+    </div></div>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head"><div class="kicker">What we help with</div><h2>Make your admission journey easier.</h2><p>Get support at the stages where students and families often need more clarity.</p></div>
+        <div class="service-grid">
+          <article class="service"><div class="service-icon">⌕</div><h3>College Discovery</h3><p>Explore colleges based on your preferred course, location, budget and priorities.</p></article>
+          <article class="service"><div class="service-icon">▦</div><h3>College Comparison</h3><p>Understand key factors such as courses, fees, facilities and admission requirements.</p></article>
+          <article class="service"><div class="service-icon">✦</div><h3>Admission Guidance</h3><p>Get help understanding application steps, eligibility questions and important details.</p></article>
+          <article class="service"><div class="service-icon">◎</div><h3>Course Guidance</h3><p>Explore study pathways and learn what different courses can offer.</p></article>
+          <article class="service"><div class="service-icon">♧</div><h3>Student Support</h3><p>Ask questions and get a clearer picture before making your college decision.</p></article>
+          <article class="service"><div class="service-icon">↗</div><h3>Referral Partner Enquiries</h3><p>Connect with us to discuss student referral and institutional partnership opportunities.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="courses" id="courses">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Explore your options</div><h2>Find a course that fits your goals.</h2><p>Start exploring popular study areas. Ask us about availability, eligibility and college options.</p></div>
+        <div class="course-grid">
+          <article class="course-card"><span class="number">01 / TECHNOLOGY</span><h3>B.Tech</h3><p>Computer Science, AI & ML, IT and other engineering branches.</p></article>
+          <article class="course-card"><span class="number">02 / BUSINESS</span><h3>MBA</h3><p>Explore postgraduate management programmes and specialisations.</p></article>
+          <article class="course-card"><span class="number">03 / BUSINESS</span><h3>BBA</h3><p>Build a foundation in business, management and entrepreneurship.</p></article>
+          <article class="course-card"><span class="number">04 / MORE PATHS</span><h3>Other Courses</h3><p>Enquire about other undergraduate and postgraduate programmes.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head"><div class="kicker">A simple process</div><h2>Four steps to move forward.</h2><p>Share what you're looking for. We'll help you understand the next steps.</p></div>
+        <div class="process-grid">
+          <div class="step"><h3>Tell us your goals</h3><p>Share your preferred course, location and priorities.</p></div>
+          <div class="step"><h3>Explore options</h3><p>Review relevant colleges and course possibilities.</p></div>
+          <div class="step"><h3>Ask your questions</h3><p>Clarify fees, eligibility and admission-related details.</p></div>
+          <div class="step"><h3>Choose your next step</h3><p>Make your decision after checking the official details.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-visual"><div class="mini">The idea behind the name</div><div class="big-quote">The right information can make a big difference.</div><div class="mini">COLLEGE WALA BHAI · STUDENT FIRST</div></div>
+        <div class="about-copy"><div class="kicker">About College Wala Bhai</div><h2>A simpler way to explore college options.</h2><p>College Wala Bhai is a student-focused guidance initiative created to make college and course exploration easier to understand. We aim to help students ask the right questions, compare available options and navigate admission-related information.</p><p>We are an independent guidance platform, not a university or government admission authority. Admission decisions, eligibility, fees and seat availability must always be confirmed with the respective institution through its official channels.</p><div class="about-points"><div><span>✓</span>Clear information</div><div><span>✓</span>Student-first approach</div><div><span>✓</span>Practical guidance</div><div><span>✓</span>Informed choices</div></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container"><div class="cta-band"><div><h2>Not sure where to start?</h2><p>Tell us what you're looking for and start with a simple enquiry.</p></div><a class="btn btn-gold" href="#contact">Talk to College Wala Bhai ↗</a></div></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Let's connect</div><h2>Start your admission enquiry.</h2><p>Fill in your details and tell us what guidance you're looking for.</p></div>
+        <div class="contact-grid">
+          <div class="contact-info"><h3>We're here to help you explore.</h3><p>Send an enquiry about colleges, courses, admission guidance or partnership opportunities.</p><div class="contact-item"><b>Instagram</b><a href="https://www.instagram.com/collegewalabhai/" target="_blank" rel="noopener">@collegewalabhai ↗</a></div><div class="contact-item"><b>WhatsApp / Phone</b><a href="https://wa.me/918851617632" target="_blank" rel="noopener">+91 88516 17632 ↗</a></div><div class="contact-item"><b>Email</b><a href="mailto:Collegewalabhai@gmail.com">Collegewalabhai@gmail.com ↗</a></div></div>
+          <form id="enquiryForm">
+            <div class="form-row"><div><label for="name">Full name *</label><input id="name" name="name" required placeholder="Your name" /></div><div><label for="phone">Phone number *</label><input id="phone" name="phone" required inputmode="tel" pattern="[0-9+\-\s]{8,16}" placeholder="Your contact number" /></div></div>
+            <div class="form-row"><div><label for="course">Interested course *</label><select id="course" name="course" required><option value="">Select a course</option><option>B.Tech</option><option>MBA</option><option>BBA</option><option>Other</option><option>Not sure yet</option></select></div><div><label for="location">Preferred location</label><input id="location" name="location" placeholder="e.g. Greater Noida" /></div></div>
+            <label for="message">Your question</label><textarea id="message" name="message" placeholder="Tell us what you're looking for..."></textarea>
+            <button class="btn btn-gold" type="submit">Prepare Enquiry Message ↗</button>
+            <p class="form-note">Your enquiry will be prepared as a WhatsApp message. Review it before sending.</p>
+            <div class="form-status" id="formStatus" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <a class="brand" href="#home"><span class="brand-mark">CW</span><span class="brand-name">COLLEGE WALA BHAI<small>Your admission guidance partner</small></span></a>
+        <div class="footer-links"><a href="#services">Services</a><a href="#courses">Courses</a><a href="#about">About</a><a href="#contact">Enquiry</a></div>
+      </div>
+      <p>Explore. Compare. Choose with confidence.</p>
+      <div class="copyright">© <span id="year"></span> College Wala Bhai. All rights reserved. Independent student guidance platform.</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('enquiryForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const message = [
+        'College Wala Bhai - Admission Enquiry',
+        `Name: ${data.get('name')}`,
+        `Phone: ${data.get('phone')}`,
+        `Course: ${data.get('course')}`,
+        `Preferred location: ${data.get('location') || 'Not specified'}`,
+        `Question: ${data.get('message') || 'Not specified'}`
+      ].join('\n');
+      const status = document.getElementById('formStatus');
+      const whatsappUrl = 'https://wa.me/918851617632?text=' + encodeURIComponent(message);
+      status.innerHTML = 'Your enquiry is ready. <a href="' + whatsappUrl + '" target="_blank" rel="noopener" style="font-weight:800;color:#795816;text-decoration:underline">Continue to WhatsApp ↗</a>';
+      status.style.display = 'block';
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(message).then(() => {
+          status.textContent = 'Enquiry message copied. You can paste it into WhatsApp if needed.';
+          status.style.display = 'block';
+        }).catch(() => {
+          status.textContent = message;
+          status.style.display = 'block';
+        });
+      } else {
+        status.textContent = message;
+        status.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
